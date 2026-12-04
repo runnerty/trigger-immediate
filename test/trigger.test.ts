@@ -2,7 +2,7 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-// (ajv is here through eslint: it is only used by these tests, to check params as Runnerty does)
+// (a devDependency: it is only used by these tests, to check params as Runnerty does)
 import Ajv = require('ajv');
 import type { Runtime } from '@runnerty/module-core';
 import TriggerImmediate = require('../src/index');
