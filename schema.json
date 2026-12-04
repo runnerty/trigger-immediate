@@ -28,11 +28,11 @@
           "minimum": 0
         },
         "delay": {
-          "description": "The time before each start: \"2s\", \"1m\", or milliseconds.",
+          "description": "The time before each start: \"2s\", \"1m\", or milliseconds. An empty one is none; one that cannot be read is an error in the log, and the chain is not started.",
           "type": ["string", "number"]
         },
         "input_values": {
-          "description": "The input of the executions."
+          "description": "The input of each execution, as it is written: an object is the row that the input of the chain reads. A list is not split into one execution per item: it is the one row of the execution."
         },
         "custom_values": {
           "description": "Custom values of the executions.",

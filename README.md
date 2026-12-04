@@ -96,11 +96,13 @@ With the input and the custom values of its executions:
 | Param           | Default | Description                                                                                                     |
 | :-------------- | :------ | :-------------------------------------------------------------------------------------------------------------- |
 | `times`         | `1`     | How many times the chain is started. `0` does not start it                                                      |
-| `delay`         | none    | Time before each start (`"2s"`, or milliseconds)                                                                |
-| `input_values`  |         | The input of the executions                                                                                     |
+| `delay`         | none    | Time before each start (`"2s"`, `"30d"`, or milliseconds). An empty one is none                                 |
+| `input_values`  |         | The input of each execution, given as it is written (see below)                                                 |
 | `custom_values` |         | Custom values of the executions: they replace the custom values of the chain with the same name (`@GV(SOURCE)`) |
 
-The chain is started when Runnerty has loaded its plan. The trigger does not check calendars. A `times` that is not a whole number (zero or more) is an error in the log of Runnerty, and the chain is not started; an error when the chain is started is logged too.
+The chain is started when Runnerty has loaded its plan. The trigger does not check calendars. A `times` that is not a whole number (zero or more), or a `delay` that is not a time (`"abc"`), is an error in the log of Runnerty, which names the chain, and the chain is not started; an error when the chain is started is logged too. An empty `times` or `delay` (an expression that gives nothing) is as one that is not given: one start, with no delay.
+
+`input_values` is the input of one execution, whatever it is: an object is the row that the `input` of the chain reads. A list is not split into one execution per item: the execution gets the whole list as its one row.
 
 [Runnerty]: https://www.runnerty.io
 [downloads-image]: https://img.shields.io/npm/dm/@runnerty/trigger-immediate.svg
