@@ -7,13 +7,15 @@
 
 [![NPM version][npm-image]][npm-url] [![Downloads][downloads-image]][npm-url]
 <a href="#badge">
-  <img alt="code style: prettier" src="https://img.shields.io/badge/code_style-prettier-ff69b4.svg">
+<img alt="code style: prettier" src="https://img.shields.io/badge/code_style-prettier-ff69b4.svg">
 </a>
 
 # Immediate Trigger for [Runnerty]
+
 Trigger for Runnerty internal testing use.
 
 ### Installation:
+
 Through NPM
 
 ```bash
@@ -33,8 +35,11 @@ If you have installed [runnerty] globally you can include the module with this c
 ```bash
 runnerty add @runnerty/trigger-immediate
 ```
+
 ### Configuration:
+
 Add in [config.json]:
+
 ```json
 {
   "triggers": [
@@ -47,28 +52,30 @@ Add in [config.json]:
 ```
 
 ### Plan sample:
+
 Add in [plan.json]:
+
 ```json
 {
   "triggers": [
     {
-      "id":"immediate"
+      "id": "immediate"
     }
   ]
 }
 ```
+
 ```json
 {
   "triggers": [
     {
-      "id":"immediate",
+      "id": "immediate",
       "delay": "2s",
       "times": 2
     }
   ]
 }
 ```
-
 
 [Runnerty]: https://www.runnerty.io
 [downloads-image]: https://img.shields.io/npm/dm/@runnerty/trigger-immediate.svg
