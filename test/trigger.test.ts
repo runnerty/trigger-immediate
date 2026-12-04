@@ -1,5 +1,9 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+// (ajv is here through eslint: it is only used by these tests, to check params as Runnerty does)
+import Ajv = require('ajv');
 import type { Runtime } from '@runnerty/module-core';
 import TriggerImmediate = require('../src/index');
 
@@ -97,5 +101,41 @@ describe('trigger immediate', () => {
     } finally {
       process.off('unhandledRejection', onUnhandled);
     }
+  });
+});
+
+describe('schema', () => {
+  const schema = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'schema.json'), 'utf8'));
+  const validate = new Ajv({ allErrors: true }).compile(schema.definitions.params);
+  // (Runnerty checks the params with the config of the trigger and its type in them)
+  const valid = (params: Record<string, unknown>): boolean =>
+    validate({
+      id: 'immediate',
+      type: '@runnerty-trigger-immediate',
+      config: { id: 'immediate' },
+      ...params
+    }) as boolean;
+
+  it('the params of the docs are valid', () => {
+    assert.ok(valid({}));
+    assert.ok(
+      valid({ delay: '1s', times: 2, custom_values: { SOURCE: 'immediate' }, input_values: { row: 1 } }),
+      JSON.stringify(validate.errors)
+    );
+    assert.ok(valid({ delay: 2000, times: 0, input_values: [{ row: 1 }, { row: 2 }] }));
+    // (an expression is a text)
+    assert.ok(
+      valid({ delay: '@GV(DELAY)', times: '@GV(TIMES)', input_values: '@GV(ROWS)', custom_values: '@GV(VALUES)' })
+    );
+  });
+
+  it('what is not a time, a number of times or values is refused', () => {
+    assert.ok(!valid({ delay: {} }));
+    assert.ok(!valid({ delay: true }));
+    assert.ok(!valid({ times: -1 }));
+    assert.ok(!valid({ times: 1.5 }));
+    assert.ok(!valid({ times: [2] }));
+    assert.ok(!valid({ custom_values: ['SOURCE'] }));
+    assert.ok(!valid({ custom_values: 5 }));
   });
 });

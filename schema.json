@@ -21,6 +21,22 @@
       "properties": {
         "id": {
           "type": "string"
+        },
+        "times": {
+          "description": "How many times the chain is started: 1 without it, 0 for none.",
+          "type": ["integer", "string"],
+          "minimum": 0
+        },
+        "delay": {
+          "description": "The time before each start: \"2s\", \"1m\", or milliseconds.",
+          "type": ["string", "number"]
+        },
+        "input_values": {
+          "description": "The input of the executions."
+        },
+        "custom_values": {
+          "description": "Custom values of the executions.",
+          "type": ["object", "string"]
         }
       }
     }

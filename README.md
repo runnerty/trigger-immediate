@@ -77,6 +77,31 @@ Add in [plan.json]:
 }
 ```
 
+With the input and the custom values of its executions:
+
+```json
+{
+  "triggers": [
+    {
+      "id": "immediate",
+      "input_values": { "FILE": "sample.csv" },
+      "custom_values": { "SOURCE": "immediate" }
+    }
+  ]
+}
+```
+
+### Params:
+
+| Param           | Default | Description                                                                                                     |
+| :-------------- | :------ | :-------------------------------------------------------------------------------------------------------------- |
+| `times`         | `1`     | How many times the chain is started. `0` does not start it                                                      |
+| `delay`         | none    | Time before each start (`"2s"`, or milliseconds)                                                                |
+| `input_values`  |         | The input of the executions                                                                                     |
+| `custom_values` |         | Custom values of the executions: they replace the custom values of the chain with the same name (`@GV(SOURCE)`) |
+
+The chain is started when Runnerty has loaded its plan. The trigger does not check calendars. A `times` that is not a whole number (zero or more) is an error in the log of Runnerty, and the chain is not started; an error when the chain is started is logged too.
+
 [Runnerty]: https://www.runnerty.io
 [downloads-image]: https://img.shields.io/npm/dm/@runnerty/trigger-immediate.svg
 [npm-url]: https://www.npmjs.com/package/@runnerty/trigger-immediate
