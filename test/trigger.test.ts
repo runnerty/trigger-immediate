@@ -5,19 +5,24 @@ import TriggerImmediate = require('../src/index');
 
 const sleep = (ms: number): Promise<void> => new Promise(resolve => setTimeout(resolve, ms));
 
-function build(params: Record<string, unknown>, runtime: Runtime = { plan: {} }) {
+function build(
+  params: Record<string, unknown>,
+  runtime: Runtime = { plan: {} },
+  queueChain?: (...args: unknown[]) => unknown
+) {
   const queued: unknown[][] = [];
+  const logs: unknown[][] = [];
   const chain = { id: 'CHAIN', values: () => ({}), error: () => {} };
   const trigger = new TriggerImmediate({
     chain,
     params: { id: 'immediate_default', config: {}, ...params },
     runtime,
-    logger: { log: () => {} },
-    queue: { queueChain: (...args: unknown[]) => queued.push(args) },
+    logger: { log: (...args: unknown[]) => logs.push(args) },
+    queue: { queueChain: queueChain || ((...args: unknown[]) => queued.push(args)) },
     // (it does not look at the calendars)
     checkCalendar: () => false
   });
-  return { trigger, chain, queued };
+  return { trigger, chain, queued, logs };
 }
 
 describe('trigger immediate', () => {
@@ -47,5 +52,50 @@ describe('trigger immediate', () => {
     runtime.plan = {};
     await starting;
     assert.equal(queued.length, 1);
+  });
+
+  it('times: 0 does not start the chain', async () => {
+    const { trigger, queued, logs } = build({ times: 0 });
+    await trigger.start();
+    await sleep(20);
+    assert.equal(queued.length, 0);
+    assert.deepEqual(logs, []);
+  });
+
+  it('times as a text (the result of an expression) is read as a number', async () => {
+    const { trigger, queued } = build({ times: '3' });
+    await trigger.start();
+    assert.equal(queued.length, 3);
+  });
+
+  it('times that is not a number: an error says so, and the chain is not started', async () => {
+    for (const times of ['many', -1, 1.5]) {
+      const { trigger, queued, logs } = build({ times });
+      await trigger.start();
+      await sleep(20);
+      assert.equal(queued.length, 0, String(times));
+      assert.equal(logs.length, 1, String(times));
+      assert.equal(logs[0][0], 'error');
+      assert.match(String(logs[0][1]), /CHAIN.*times/);
+    }
+  });
+
+  it('an error when the chain is started is logged: it is not an unhandled rejection', async () => {
+    const unhandled: unknown[] = [];
+    const onUnhandled = (reason: unknown): void => void unhandled.push(reason);
+    process.on('unhandledRejection', onUnhandled);
+    try {
+      const { trigger, logs } = build({ times: 2 }, { plan: {} }, () => {
+        throw new Error('the queue is broken');
+      });
+      await trigger.start();
+      await sleep(50);
+      assert.deepEqual(unhandled, []);
+      assert.equal(logs.length, 2);
+      assert.equal(logs[0][0], 'error');
+      assert.match(logs[0].slice(1).join(' '), /triggerImmediate.*CHAIN.*the queue is broken/);
+    } finally {
+      process.off('unhandledRejection', onUnhandled);
+    }
   });
 });
