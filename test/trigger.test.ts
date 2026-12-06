@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 // (a devDependency: it is only used by these tests, to check params as Runnerty does)
-import Ajv = require('ajv');
+import Ajv from 'ajv';
 import type { Runtime } from '@runnerty/module-core';
 import TriggerImmediate = require('../src/index');
 
@@ -187,7 +187,9 @@ describe('trigger immediate', () => {
 
 describe('schema', () => {
   const schema = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'schema.json'), 'utf8'));
-  const validate = new Ajv({ allErrors: true }).compile(schema.definitions.params);
+  const validate = new Ajv({ strict: false, allErrors: true, allowUnionTypes: true }).compile(
+    schema.definitions.params
+  );
   // (Runnerty checks the params with the config of the trigger and its type in them)
   const valid = (params: Record<string, unknown>): boolean =>
     validate({
