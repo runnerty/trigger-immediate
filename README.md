@@ -16,24 +16,24 @@ Trigger for Runnerty internal testing use.
 
 ### Installation:
 
-Through NPM
+Through NPM. While Runnerty 4 is a prerelease, the version of the module for it is published with the tag `next`:
 
 ```bash
-npm i @runnerty/trigger-immediate
+npm i @runnerty/trigger-immediate@next
 ```
 
-You can also add modules to your project with [runnerty]
+You can also add modules to your project with the CLI of [runnerty] 4:
 
 ```bash
-npx runnerty add @runnerty/trigger-immediate
+npx runnerty@next add @runnerty/trigger-immediate@next
 ```
 
 This command installs the module in your project, adds example configuration in your [config.json] and creates an example plan of use.
 
-If you have installed [runnerty] globally you can include the module with this command:
+If you have installed [runnerty] globally (`npm i -g runnerty@next`) you can include the module with this command:
 
 ```bash
-runnerty add @runnerty/trigger-immediate
+runnerty add @runnerty/trigger-immediate@next
 ```
 
 ### Configuration:
