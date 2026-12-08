@@ -1,6 +1,6 @@
 import ms = require('ms');
 import { Trigger } from '@runnerty/module-core';
-import type { Runtime, TriggerParams } from '@runnerty/module-core';
+import type { TriggerParams } from '@runnerty/module-core';
 
 const sleep = (time: number): Promise<void> => new Promise(resolve => setTimeout(resolve, time));
 
@@ -41,17 +41,11 @@ interface ImmediateParams extends TriggerParams {
   custom_values?: Record<string, unknown>;
 }
 
-/**
- * What Runnerty 4 adds to the runtime of a trigger whose plugin thread (pluginIsolation) was started again after its
- * quarantine, when its start had already run in the thread that ended.
- */
-type RestartedRuntime = Runtime & { restarted?: boolean };
-
 class triggerImmediate extends Trigger<ImmediateParams> {
   override async start(): Promise<void> {
     // Its start already ran (in a thread of the plugin that was quarantined, and started again): it started the
     // chain then, and it started it once more in each restart.
-    if ((this.runtime as RestartedRuntime).restarted) {
+    if (this.runtime.restarted) {
       this.logger.log(
         'warn',
         `Trigger immediate of chain ${this.chain.id}: its plugin was started again after a quarantine. The chain ` +

@@ -69,7 +69,7 @@ describe('trigger immediate', () => {
   // In a plugin thread that Runnerty started again after its quarantine, its start ran again: the chain was started
   // once more in each restart.
   it('does not start the chain again when its plugin was started again (runtime.restarted)', async () => {
-    const { trigger, queued, logs } = build({ times: 2 }, { plan: {}, restarted: true } as Runtime);
+    const { trigger, queued, logs } = build({ times: 2 }, { plan: {}, restarted: true });
     await trigger.start();
     await sleep(20);
     assert.equal(queued.length, 0);
