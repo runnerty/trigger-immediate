@@ -11,6 +11,7 @@ Version for Runnerty 4.
 
 ### Bug fixes
 
+- **The chain is not started again when Runnerty starts the plugin again after its quarantine** (`pluginIsolation`). Its start ran again in the new thread, as if it were new, and it started the chain once more in each restart (a payment made twice). Runnerty 4 tells the trigger (`runtime.restarted`), and the trigger says in the log that it does not start it again; the starts of `times` that had not been made are not made. A new engine started by the supervisor of Runnerty still starts the chain again: the README says so.
 - **`times: 0` does not start the chain.** It started it once, as if `times` had not been given. A `times` that is not a whole number (zero or more) is an error in the log, and the chain is not started (it was not started either, without a word).
 - **An error when the chain is started is logged.** The error was not caught (the start was not waited for): it was an unhandled promise rejection, which can stop Node.js, instead of the error in the log of Runnerty.
 - **schema.json describes `times`, `delay`, `input_values` and `custom_values`** (it only had `id`: a `delay` that was an object, or a `times` that was a list, was accepted when the plan was loaded), and the README has `input_values` and `custom_values`.

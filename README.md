@@ -102,6 +102,8 @@ With the input and the custom values of its executions:
 
 The chain is started when Runnerty has loaded its plan. The trigger does not check calendars. A `times` that is not a whole number (zero or more), or a `delay` that is not a time (`"abc"`), is an error in the log of Runnerty, which names the chain, and the chain is not started; an error when the chain is started is logged too. An empty `times` or `delay` (an expression that gives nothing) is as one that is not given: one start, with no delay.
 
+The chain is started once per run of Runnerty. With `pluginIsolation`, when the thread of the trigger is quarantined and Runnerty starts it again, the trigger does not start the chain again (it says so in the log), and the starts of `times` that had not been made are not made. When the supervisor of Runnerty starts a new engine (the previous one stopped unexpectedly), the plan is loaded again and the chain is started again, also with `general.scheduler.durable`.
+
 `input_values` is the input of one execution, whatever it is: an object is the row that the `input` of the chain reads. A list is not split into one execution per item: the execution gets the whole list as its one row.
 
 [Runnerty]: https://www.runnerty.io
