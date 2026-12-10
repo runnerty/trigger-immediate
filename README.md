@@ -28,7 +28,7 @@ You can also add modules to your project with the CLI of [runnerty] 4:
 npx runnerty@next add @runnerty/trigger-immediate@next
 ```
 
-This command installs the module in your project, adds example configuration in your [config.json] and creates an example plan of use.
+This command installs the module in your project and adds example configuration in your [config.json].
 
 If you have installed [runnerty] globally (`npm i -g runnerty@next`) you can include the module with this command:
 
@@ -110,7 +110,5 @@ The chain is started once per run of Runnerty. With `pluginIsolation`, when the 
 [downloads-image]: https://img.shields.io/npm/dm/@runnerty/trigger-immediate.svg
 [npm-url]: https://www.npmjs.com/package/@runnerty/trigger-immediate
 [npm-image]: https://img.shields.io/npm/v/@runnerty/trigger-immediate.svg
-[david-badge]: https://david-dm.org/runnerty/trigger-immediate.svg
-[david-badge-url]: https://david-dm.org/runnerty/trigger-immediate
 [config.json]: http://docs.runnerty.io/config/
 [plan.json]: http://docs.runnerty.io/plan/
